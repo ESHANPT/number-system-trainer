@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number System Trainer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="engine.js" defer></script>
+  <script src="quiz.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">COMPUTER SCIENCE / PRACTICE LAB</p>
+      <h1>Number System Trainer</h1>
+      <p>Explore bases, understand signed numbers, and test your skills.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="tabs" aria-label="Training modes">
+      <button type="button" data-mode="convert" aria-pressed="true">Base converter</button>
+      <button type="button" data-mode="signed" aria-pressed="false">Two's complement</button>
+      <button type="button" data-mode="quiz" aria-pressed="false">Quiz</button>
+    </nav>
+    <section class="panel" id="convert">
+      <p class="eyebrow">01 / CONVERT</p>
+      <h2>Base converter</h2>
+      <p>Convert an unsigned integer between binary, decimal and hexadecimal.</p>
+      <form id="convert-form" novalidate>
+        <div class="fields">
+          <label>Number <input id="number" value="101101" autocomplete="off" spellcheck="false"></label>
+          <label>From base <select id="from"><option value="2">Binary (2)</option><option value="10">Decimal (10)</option><option value="16">Hexadecimal (16)</option></select></label>
+          <label>To base <select id="to"><option value="10">Decimal (10)</option><option value="2">Binary (2)</option><option value="16">Hexadecimal (16)</option></select></label>
+        </div>
+        <p class="error" id="convert-error" role="alert"></p>
+        <button class="primary" type="submit">Convert number</button>
+      </form>
+      <div class="output" id="convert-output" aria-live="polite"></div>
+    </section>
+    <section class="panel" id="signed" hidden>
+      <p class="eyebrow">02 / SIGNED</p>
+      <h2>8-bit two's complement</h2>
+      <p>Encode a decimal from −128 to 127, or decode an 8-bit binary pattern.</p>
+      <form id="signed-form" novalidate>
+        <div class="fields">
+          <label>Direction <select id="direction"><option value="encode">Decimal to bits</option><option value="decode">Bits to decimal</option></select></label>
+          <label>Value <input id="signed-value" value="-1" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <p class="error" id="signed-error" role="alert"></p>
+        <button class="primary" type="submit">Show working</button>
+      </form>
+      <div class="output" id="signed-output" aria-live="polite"></div>
+    </section>
+    <section class="panel" id="quiz" hidden>
+      <p class="eyebrow">03 / PRACTICE</p>
+      <h2>Practice quiz</h2>
+      <label class="difficulty">Difficulty
+        <select id="difficulty">
+          <option value="easy">Easy — binary and decimal</option>
+          <option value="medium">Medium — all bases and signed numbers</option>
+          <option value="hard">Hard — larger values and signed numbers</option>
+        </select>
+      </label>
+      <p class="hint">Each round has 10 questions. Changing difficulty starts a new round.</p>
+      <p id="progress" class="score"></p>
+      <p id="score" class="score" aria-live="polite">Score 0 / 0</p>
+      <div id="quiz-play">
+        <h3 id="question"></h3>
+        <form id="quiz-form" novalidate>
+          <label>Your answer <input aria-describedby="answer-hint" id="answer" autocomplete="off" spellcheck="false"></label>
+          <p class="hint" id="answer-hint">Press Enter to check your answer.</p>
+          <p class="error" id="quiz-error" role="alert"></p>
+          <button class="primary" id="check" type="submit">Check answer</button>
+        </form>
+        <div id="feedback" aria-live="polite"></div>
+        <button id="next" type="button" hidden>Next question</button>
+      </div>
+      <section id="summary" hidden>
+        <h3 id="summary-title" tabindex="-1">Round complete</h3>
+        <h4>Review my mistakes</h4>
+        <p id="no-mistakes" hidden>Perfect round! There are no mistakes to review.</p>
+        <ol id="mistakes"></ol>
+      </section>
+      <div class="actions"><button id="reset" type="button">Restart round</button></div>
+    </section>
+  </main>
+  <footer class="wrap">Number System Trainer · Learning lab</footer>
+</body>
+</html>
+
+
